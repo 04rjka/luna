@@ -45,9 +45,6 @@ export async function proxy(request: NextRequest) {
   const isProtectedRoute =
     pathname === "/" || protectedRoutes.some((r) => matches(pathname, r));
 
-  if (isAuthRoute && hasSession) {
-    return NextResponse.redirect(new URL("/", request.url));
-  }
 
   if (isProtectedRoute && !hasSession) {
     const loginUrl = new URL("/login", request.url);
