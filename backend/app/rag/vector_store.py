@@ -1,11 +1,17 @@
+import chromadb
 from langchain_chroma import Chroma
 
 class VectorStore:
-    def __init__(self, db_path, embedding):
-        self.db_path = db_path
+    def __init__(self, host, port, embedding, collection_name="luna"):
         self.embedding = embedding
-        self.db = Chroma(persist_directory=self.db_path,embedding_function=self.embedding)
-
+        self.client = chromadb.HttpClient(host=host, port=port)
+        self.db = Chroma(
+            client=self.client,
+            collection_name=collection_name,
+            embedding_function=embedding,
+            collection_metadata={"hnsw:space": "cosine"},
+        )
+        
     def add(self,chunks):
         return self.db.add_documents(chunks) 
     

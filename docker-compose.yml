@@ -17,5 +17,16 @@ services:
       interval: 5s
       retries: 10
 
+  chroma:
+      image: chromadb/chroma:1.5.10.dev326  # pin to the same version as your pip package
+      ports:
+        - "8001:8000"                # 8000 is used by FastAPI
+      environment:
+        IS_PERSISTENT: "TRUE"
+        ANONYMIZED_TELEMETRY: "FALSE"
+      volumes:
+      - chroma_data:/data
+
 volumes:
   pgdata:
+  chroma_data:

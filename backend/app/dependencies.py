@@ -26,7 +26,7 @@ def get_embedding_service():
 
 @lru_cache
 def get_vector_store(embedding_service: EmbeddingService = Depends(get_embedding_service)):
-    return VectorStore(db_path=settings.chroma_path,embedding=embedding_service.get())
+    return VectorStore(host=settings.chroma_url,port=settings.chroma_port,embedding=embedding_service.get())
 
 @lru_cache
 def get_pdf_loader() -> PDFLoader:

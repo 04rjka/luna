@@ -5,7 +5,6 @@ BACKEND_ROOT = Path(__file__).resolve().parents[1]
 STORAGE_DIR = BACKEND_ROOT / "storage"
 
 # Create storage directories
-(STORAGE_DIR / "chroma").mkdir(parents=True, exist_ok=True)
 (STORAGE_DIR / "uploads").mkdir(parents=True, exist_ok=True)
 
 class Settings(BaseSettings):
@@ -17,7 +16,8 @@ class Settings(BaseSettings):
     llm_model: str = "gemini-2.5-flash"
 
     # Storage
-    chroma_path: str = str(STORAGE_DIR / "chroma")
+    chroma_url: str = "localhost"
+    chroma_port: int = 8001
     upload_path: str = str(STORAGE_DIR / "uploads")
     database_url: str
 
