@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     # Storage
     chroma_path: str = str(STORAGE_DIR / "chroma")
     upload_path: str = str(STORAGE_DIR / "uploads")
-    database_url: str = f"sqlite:///{STORAGE_DIR / 'app.db'}"
+    database_url: str
 
     #Auth
     better_auth_url: str
